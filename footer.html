@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="so">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Footer Example</title>
+  <style>
+    :root{
+      --bg:#12151a;
+      --card:#1b2228;
+      --muted:#9aa3ad;
+      --accent:#ff7a2d;
+      --white:#ffffff;
+      --radius:12px;
+      --gap:22px;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body{
+      margin:0;
+      background: #0f1316;
+      color:var(--white);
+      line-height:1.45;
+    }
+
+    /* Footer wrapper */
+    .site-footer{
+      background:var(--bg);
+      padding:40px 20px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .footer-inner{
+      width:100%;
+      max-width:1150px;
+      display:grid;
+      grid-template-columns: 280px 1fr 300px;
+      gap:var(--gap);
+      align-items:start;
+    }
+
+    /* Left card with image */
+    .footer-card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+    }
+
+    .hero-img{
+      position:relative;
+      width:100%;
+      height:220px;
+      border-radius:10px;
+      overflow:hidden;
+      display:block;
+    }
+
+    .hero-img img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      filter: saturate(0.95);
+    }
+
+    .hero-label{
+      position:absolute;
+      left:18px;
+      top:50%;
+      transform:translateY(-50%);
+      background:var(--white);
+      color:#111;
+      padding:12px 18px;
+      border-radius:8px;
+      font-weight:700;
+      box-shadow:0 6px 18px rgba(0,0,0,0.25);
+      font-size:1.05rem;
+    }
+
+    /* Center - features */
+    .features{
+      padding:10px 8px;
+    }
+
+    .features h3{
+      margin:8px 0 18px;
+      letter-spacing:1px;
+      font-size:1.15rem;
+    }
+
+    .feature-list{
+      display:flex;
+      gap:18px;
+      align-items:flex-start;
+      flex-wrap:wrap;
+    }
+
+    .feature{
+      flex:1 1 140px;
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+    }
+
+    .icon{
+      min-width:48px;
+      height:48px;
+      border-radius:10px;
+      display:grid;
+      place-items:center;
+      background: rgba(255,122,45,0.1);
+      color:var(--accent);
+      font-weight:700;
+      box-shadow: inset 0 -6px 12px rgba(255,122,45,0.04);
+    }
+
+    .feature h4{
+      margin:0;
+      font-size:0.98rem;
+    }
+
+    .feature p{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-size:0.86rem;
+    }
+
+    /* Right column - hours & links */
+    .side{
+      padding:10px 8px;
+    }
+
+    .box{
+      background:transparent;
+      border-radius:8px;
+      padding:10px 0;
+    }
+
+    .hours h4, .links h4{
+      margin:0 0 12px;
+      font-size:1rem;
+    }
+
+    .hours-list{
+      border-left:1px solid rgba(255,255,255,0.04);
+      padding-left:12px;
+      color:var(--muted);
+      font-size:0.92rem;
+    }
+
+    .hours-list div{
+      display:flex;
+      justify-content:space-between;
+      padding:6px 0;
+      align-items:center;
+    }
+
+    .divider{
+      height:1px;
+      background: rgba(255,255,255,0.03);
+      margin:12px 0;
+    }
+
+    .quick-links{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      margin-top:6px;
+    }
+
+    .quick-links a{
+      color:var(--muted);
+      text-decoration:none;
+      font-size:0.9rem;
+    }
+
+    .quick-links a:hover{
+      color:var(--white);
+    }
+
+    /* Footer bottom small note */
+    .footer-bottom{
+      grid-column:1/-1;
+      margin-top:20px;
+      color:var(--muted);
+      text-align:center;
+      font-size:0.86rem;
+    }
+
+    /* Responsive */
+    @media (max-width:980px){
+      .footer-inner{
+        grid-template-columns: 1fr;
+      }
+      .hero-img{ height:200px; }
+      .features{ order:2; }
+      .side{ order:3; }
+      .footer-card{ order:1;}
+      .feature-list{ gap:12px; }
+    }
+
+    @media (max-width:480px){
+      .hero-img{ height:160px; }
+      .icon{ min-width:44px; height:44px; }
+    }
+  </style>
+</head>
+<body>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+
+      <!-- LEFT: Image card -->
+      <div class="footer-card" aria-hidden="false">
+        <div class="hero-img">
+          <img src="https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?q=80&w=1200&auto=format&fit=crop" alt="Red berries in bowl">
+          <div class="hero-label">HELLO.</div>
+        </div>
+      </div>
+
+      <!-- CENTER: Features -->
+      <div class="features" aria-label="Our menu benefit">
+        <h3>OUR MENU BENEFIT</h3>
+
+        <div class="feature-list">
+          <div class="feature">
+            <div class="icon" aria-hidden="true">
+              <!-- simple leaf icon -->
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 21c7-8 14-11 18-15-6 0-9 5-18 15z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <h4>FRESH</h4>
+              <p>Plays an rol ao necessities</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="icon" aria-hidden="true">
+              <!-- vitamin icon -->
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="6" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M12 6v6l3 1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <h4>VITAMIN</h4>
+              <p>Nigpen non pocems</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="icon" aria-hidden="true">
+              <!-- cup icon -->
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 7h18l-1 9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3L3 7z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 7V5a4 4 0 018 0v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <h4>ORGANIC</h4>
+              <p>Touples wernut?</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Opening hours & quick links -->
+      <div class="side" aria-label="Opening hours and quick links">
+        <div class="box hours">
+          <h4>OPENING HOURS</h4>
+          <div class="hours-list">
+            <div><span>Monday</span><strong>17:00 - 21:00</strong></div>
+            <div><span>Tuesday</span><strong>13:00 - 17:00</strong></div>
+            <div><span>Wednesday</span><strong>19:00 - 23:00</strong></div>
+            <div><span>Thursday</span><strong>13:00 - 17:00</strong></div>
+          </div>
+        </div>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <div class="box links">
+          <h4>QUICK LINKS</h4>
+          <nav class="quick-links" aria-label="Quick links">
+            <a href="#menu">Menu</a>
+            <a href="#about">About us</a>
+            <a href="#contact">Contact</a>
+            <a href="#order">Order online</a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- footer bottom -->
+      <div class="footer-bottom">© <span id="year"></span> Your Company. All rights reserved.</div>
+
+    </div>
+  </footer>
+
+  <script>
+    // set copyright year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
